@@ -1,0 +1,8 @@
+USER FLOWER + HOME PAGE UPDATE
+- Replaced guest-shell and invitation flower placements with the exact user-provided red rose cluster.
+- Created a transparent PNG from the supplied artwork so the white background is removed while preserving the flower's shape and colors.
+- Applied contain-based sizing and safe inset placement across guest pages, invitation, PIN/login card, and opening screen to avoid clipped flowers.
+- Added matching floral accents to the Home page.
+- Replaced the Home page's paired-ring ornament with a single-ring line-art ornament.
+- Existing routes, authentication, Supabase, APIs, database, and guest personalization were not changed.
+- Build/typecheck not run because node_modules are not included in the project ZIP; run npm install then npm run build locally.

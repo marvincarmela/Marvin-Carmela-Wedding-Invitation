@@ -1,0 +1,10 @@
+RED ROSE FLORAL UPDATE
+Base project: Marvin-Carmela-Wedding-Beautiful-Invitation-Design.zip
+This update replaces the existing decorative flower artwork with the red rose artwork supplied by the user.
+Changed assets:
+- public/assets/floral-corner-transparent.png
+- public/assets/red-rose-corner.png
+Changed styling:
+- app/invitation-design.css (invitation floral corner asset)
+- app/luxury-wedding-theme.css (CSS-drawn flower ornament replaced with supplied rose artwork)
+All other pages, route logic, database/API, authentication, and existing functionality are preserved from the base project.

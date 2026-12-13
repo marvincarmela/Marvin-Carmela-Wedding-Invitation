@@ -1,0 +1,14 @@
+/* Additive styles only. Existing wedding colors, floral assets and layouts remain unchanged. */
+.gallery-album-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:2px 0}
+.gallery-album-tab{border:1px solid var(--line);border-radius:999px;background:var(--ivory);color:var(--maroon);padding:8px 13px;min-height:40px;font-weight:600;font-size:.77rem}
+.gallery-album-tab.selected{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.gallery-album-tab:focus-visible,.gallery-download-actions button:focus-visible,.photo-bulk-actions button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gallery-download-actions{display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+.gallery-download-actions button{background:var(--maroon);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:30px;padding:10px 24px;font-weight:700;min-height:44px}
+.gallery-download-actions small{color:#fff;text-align:center}
+.photo-bulk-actions{margin:14px 0 18px;padding:12px;border:1px solid var(--line);background:var(--blush);border-radius:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.photo-bulk-actions label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700;flex:1;min-width:170px}
+.photo-bulk-actions select{color:var(--text);background:var(--ivory);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:8px;width:100%}
+.photo-bulk-actions .table-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.photo-bulk-actions .table-buttons button{min-height:42px}
+.photo-bulk-actions>small{display:block;flex-basis:100%;font-size:.73rem;color:var(--wine)}

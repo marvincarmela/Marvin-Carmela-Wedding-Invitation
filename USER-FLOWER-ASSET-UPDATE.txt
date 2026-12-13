@@ -1,0 +1,8 @@
+MARVIN & CARMELA — USER-SUPPLIED ROSE ART UPDATE
+
+- Replaced the previous guest-page floral corner decorations with the four rose images supplied by the user.
+- Added the same four transparent rose cutouts around the My Invitation stationery.
+- Converted the white backgrounds of the supplied flower images to transparency.
+- All flower images use contain sizing and retain their full canvas; they are not background-cover images and are not intentionally cropped.
+- Existing system pages, data flow, authentication, navigation, and admin functionality were not intentionally changed.
+- Existing Alice body-font and Halimun script-font declarations remain. The exact Halimun font file is not included in the project; upload a licensed Halimun .ttf/.woff2 file to embed that exact font. Until then the CSS fallback font is used.

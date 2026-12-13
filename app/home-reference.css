@@ -1,0 +1,175 @@
+/*
+ * Home screen — pixel-matched to the approved reference design (Designer.png).
+ * Loaded LAST so it wins over earlier theme layers. Everything is scoped to the
+ * Home route (.wedding-original-home); other pages are untouched.
+ * Sizes use container units: 1cqw = 1% of the phone width, so the layout keeps the
+ * reference proportions (reference is 1024px wide => 10.24 ref-px per 1cqw).
+ */
+@font-face{font-family:'WD Script';src:url('/fonts/great-vibes-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'WD Serif';src:url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'WD Serif';src:url('/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'WD Serif';src:url('/fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'WD Sans';src:url('/fonts/figtree-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'WD Sans';src:url('/fonts/figtree-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'WD Sans';src:url('/fonts/figtree-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+
+main.wedding-original-home.wedding-luxury-page{
+  --h-script:'WD Script','Great Vibes','Allura',cursive;
+  --h-serif:'WD Serif','Cormorant Garamond',Georgia,serif;
+  --h-sans:'WD Sans','Figtree',system-ui,sans-serif;
+  --h-wine:#5a1233;
+  --h-gold:#b4873f;
+  background:#f6d7e4!important;
+}
+main.wedding-original-home .guest-phone{
+  container-type:inline-size;
+  position:relative!important;
+  width:min(100%,520px)!important;max-width:520px!important;
+  min-height:100svh!important;
+  display:flex!important;flex-direction:column!important;
+  border:0!important;border-radius:0!important;
+  box-shadow:0 0 40px rgba(90,18,51,.18)!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(120% 70% at 50% 24%,#fceaf2 0%,#f9dde9 55%,transparent 100%),
+    linear-gradient(180deg,#f9dce9,#f4cde0)!important;
+}
+
+/* ---------- Top bar ---------- */
+main.wedding-original-home .guest-topbar{
+  position:relative!important;z-index:6!important;
+  flex:0 0 auto!important;height:7.62cqw!important;min-height:0!important;
+  padding:0 11.1cqw 0 11.5cqw!important;
+  background:#561533!important;border:0!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+}
+main.wedding-original-home .guest-topbar strong{
+  position:absolute!important;left:0;right:0;text-align:center!important;pointer-events:none;
+  font:600 3.95cqw/1 var(--h-serif)!important;letter-spacing:.02em!important;color:#fff8f4!important;
+}
+main.wedding-original-home .guest-topbar .top-back{color:#fff!important;font-size:5cqw!important;-webkit-text-stroke:.25cqw #fff;line-height:1!important;display:flex!important;align-items:center!important;position:relative!important;z-index:2}
+main.wedding-original-home .guest-topbar .top-back span{display:block;transform:scaleX(1.12)}
+main.wedding-original-home .guest-topbar .menu-button{color:#fff!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:4.6cqw!important;height:4.6cqw!important;display:grid!important;place-items:center!important;position:relative!important;z-index:2}
+main.wedding-original-home .guest-topbar .menu-button svg{width:100%!important;height:100%!important;stroke-width:2.4!important}
+main.wedding-original-home .guest-topbar::before,
+main.wedding-original-home .guest-topbar::after{
+  content:''!important;position:absolute;top:50%;width:2.3cqw;height:2.3cqw;transform:translateY(-52%);
+  background:url('/assets/home-ref/sparkle-gold.svg') center/contain no-repeat;opacity:.95;
+}
+main.wedding-original-home .guest-topbar::before{left:17.2cqw}
+main.wedding-original-home .guest-topbar::after{right:17.6cqw}
+
+/* ---------- Decoration layer ---------- */
+main.wedding-original-home .home-decor{position:absolute;inset:0;pointer-events:none;z-index:1}
+main.wedding-original-home .home-frame{
+  position:absolute;left:5.9cqw;right:6cqw;top:9.8cqw;bottom:9.9cqw;border-radius:3.9cqw;
+  border:.22cqw solid rgba(255,255,255,.85);
+  box-shadow:0 0 0 .45cqw rgba(255,255,255,.28),inset 0 0 0 .3cqw rgba(214,176,120,.30);
+}
+main.wedding-original-home .home-rose{position:absolute;height:auto;display:block;filter:none}
+main.wedding-original-home .home-rose.tl{left:2.15cqw;top:7.9cqw;width:33.9cqw;z-index:3}
+main.wedding-original-home .home-rose.br{right:1.85cqw;bottom:2.15cqw;width:33cqw;z-index:3}
+main.wedding-original-home .home-circles{position:absolute;width:10.74cqw;height:auto}
+main.wedding-original-home .home-circles.tr{right:2.8cqw;top:9.77cqw}
+main.wedding-original-home .home-circles.bl{left:4.9cqw;bottom:5.2cqw}
+
+/* ---------- Content ---------- */
+main.wedding-original-home .guest-main{
+  position:relative!important;z-index:4!important;flex:1 0 auto!important;min-height:0!important;
+  padding:4.1cqw 0 0!important;background:none!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+}
+main.wedding-original-home .home-welcome{margin:0!important;padding:0!important;text-align:center!important;width:100%;display:flex;flex-direction:column;align-items:center}
+main.wedding-original-home .home-ornament{display:block;width:29.7cqw;height:auto;margin:0}
+main.wedding-original-home .home-welcome .eyebrow{
+  margin:.3cqw 0 0!important;text-transform:none!important;color:#4d0f2a!important;
+  font:700 2.05cqw/1.2 var(--h-sans)!important;letter-spacing:.3em!important;padding-left:.3em;
+}
+main.wedding-original-home .home-welcome .couple-heading{
+  margin:0!important;color:#5e1236!important;
+  font-family:var(--h-script)!important;font-weight:400!important;
+  font-size:9.6cqw!important;line-height:.96!important;margin-top:1cqw!important;white-space:pre-line!important;text-shadow:none!important;
+}
+main.wedding-original-home .home-divider{display:block;width:11.9cqw;height:auto;margin:1cqw 0 0}
+
+main.wedding-original-home .home-grid{
+  width:68.5cqw!important;margin:1.6cqw 0 0!important;padding:0!important;
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:2cqw 2.9cqw!important;
+}
+main.wedding-original-home .home-photo-tile{
+  position:relative!important;display:block!important;aspect-ratio:335/220;min-height:0!important;height:auto!important;
+  border-radius:2.9cqw!important;overflow:hidden!important;padding:0!important;
+  border:.38cqw solid transparent!important;outline:0!important;
+  background:linear-gradient(#2a0612,#2a0612) padding-box,linear-gradient(135deg,#f7dfa8 0%,#b4813a 45%,#f1d396 70%,#a8782f 100%) border-box!important;
+  box-shadow:0 .5cqw 1.4cqw rgba(70,8,30,.38),0 0 .9cqw rgba(214,170,100,.45)!important;
+}
+main.wedding-original-home .home-photo-tile img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:2.5cqw!important;display:block}
+main.wedding-original-home .home-photo-tile::after{
+  content:''!important;background:none!important;position:absolute;inset:.8cqw;border:.14cqw solid rgba(236,200,134,.85);border-radius:2cqw;pointer-events:none;z-index:3;
+}
+main.wedding-original-home .home-photo-tile::before{
+  content:''!important;position:absolute;left:1.2cqw;top:2.3cqw;width:2.7cqw;height:2.7cqw;z-index:4;
+  background:url('/assets/home-ref/sparkle.svg') center/contain no-repeat;filter:drop-shadow(0 0 .5cqw rgba(255,240,210,.9));
+}
+main.wedding-original-home .home-tile-caption{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:2!important;
+  padding:6cqw 1cqw 2.2cqw!important;display:grid!important;gap:.4cqw!important;text-align:center!important;
+  background:linear-gradient(0deg,rgba(58,6,28,.92) 0%,rgba(58,6,28,.62) 45%,transparent 100%)!important;
+  text-shadow:0 .1cqw .5cqw rgba(30,0,12,.6)!important;
+}
+main.wedding-original-home .home-tile-caption strong{font:500 3cqw/1.05 var(--h-serif)!important;letter-spacing:.07em!important;color:#fff4f4!important}
+main.wedding-original-home .home-tile-caption small{font:400 1.85cqw/1.2 var(--h-sans)!important;color:#fbe9ec!important;letter-spacing:.01em!important}
+
+main.wedding-original-home .guest-greeting{
+  position:relative!important;width:68.9cqw!important;margin:2.4cqw 0 0!important;padding:2.2cqw 3cqw 2cqw!important;
+  box-sizing:border-box;min-height:30.8cqw;max-height:31.5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center!important;
+  border:.2cqw solid #ead2a6!important;border-radius:2.7cqw!important;
+  background:linear-gradient(180deg,rgba(255,248,250,.88),rgba(253,238,244,.9))!important;
+  box-shadow:0 .4cqw 1.6cqw rgba(120,40,70,.10)!important;
+}
+main.wedding-original-home .guest-greeting::before{
+  content:''!important;position:absolute;inset:1.05cqw;border:.17cqw solid #c9a064;border-radius:1.9cqw;pointer-events:none;
+}
+main.wedding-original-home .guest-greeting::after{
+  content:''!important;position:absolute;top:2.1cqw;left:50%;width:2.5cqw;height:2.5cqw;transform:translateX(-50%);
+  background:url('/assets/home-ref/divider-heart.svg') center/contain no-repeat;
+}
+main.wedding-original-home .guest-greeting h2{margin:2.2cqw 0 0!important;font-size:inherit!important;line-height:1!important}
+main.wedding-original-home .guest-greeting h2{word-spacing:.18em}
+main.wedding-original-home .guest-greeting-label{font-family:var(--h-script)!important;font-size:6.6cqw!important;font-weight:400!important;color:#5e1236!important}
+main.wedding-original-home .guest-greeting .guest-name{font-family:var(--h-script)!important;font-size:6.6cqw!important;line-height:1!important;color:#5e1236!important}
+main.wedding-original-home .guest-greeting p{
+  margin:1.4cqw 0 0!important;max-width:60cqw;color:#46202f!important;
+  font:400 2.5cqw/1.42 var(--h-sans)!important;
+}
+
+/* ---------- Footer ---------- */
+main.wedding-original-home .guest-footer{
+  position:relative!important;z-index:4!important;flex:0 0 auto!important;
+  margin:auto 0 0!important;padding:4cqw 8.2cqw 4.6cqw 0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:3cqw!important;
+  background:none!important;border:0!important;
+  font:500 2.3cqw/1 var(--h-serif)!important;letter-spacing:.29em!important;text-transform:none!important;color:#5a1233!important;
+}
+main.wedding-original-home .guest-footer .footer-heart{width:2.2cqw;height:2.2cqw}
+
+/* ---------- Music pill (floats inside the phone's bottom-right) ---------- */
+body:has(.wedding-original-home) .wedding-sound-toggle{
+  --pw:min(100vw,520px);
+  right:calc(max(0px,(100vw - 520px)/2) + var(--pw)*.0556)!important;
+  bottom:calc(var(--pw)*.0117 + env(safe-area-inset-bottom,0px))!important;
+  width:calc(var(--pw)*.2246);height:calc(var(--pw)*.0762);min-height:0;padding:0!important;gap:calc(var(--pw)*.014);
+  background:linear-gradient(180deg,#651840,#4b0e29)!important;
+  border:calc(var(--pw)*.004) solid rgba(255,238,244,.92)!important;
+  box-shadow:0 calc(var(--pw)*.006) calc(var(--pw)*.016) rgba(60,5,30,.4)!important;
+  font:500 calc(var(--pw)*.0252)/1 'WD Sans','Figtree',system-ui,sans-serif!important;color:#fff!important;
+  backdrop-filter:none!important;z-index:20!important;
+}
+body:has(.wedding-original-home) .wedding-sound-toggle svg{width:calc(var(--pw)*.034);height:calc(var(--pw)*.034)}
+
+/* Tile photo framing to match the reference crops */
+main.wedding-original-home .home-grid .home-photo-tile:nth-child(1) img{transform:scale(1.22);transform-origin:50% 44%}
+main.wedding-original-home .home-grid .home-photo-tile:nth-child(2) img{transform:scale(1.12);transform-origin:50% 40%}
+main.wedding-original-home .home-grid .home-photo-tile:nth-child(3) img{transform:scale(1.1);transform-origin:50% 40%}
+body:has(.wedding-original-home) .wedding-sound-toggle,
+body:has(.wedding-original-home) .wedding-sound-toggle span{font-family:'WD Sans','Figtree',system-ui,sans-serif!important}

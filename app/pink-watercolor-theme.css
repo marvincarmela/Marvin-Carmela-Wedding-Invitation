@@ -1,0 +1,35 @@
+/* Marvin & Carmela — approved Pink Watercolor background.
+   Background-only enhancement: no changes to markup, layout, media, animations,
+   buttons, text, authentication, or the maroon navigation bars.
+   Opening splash / PIN / envelope scenes retain their existing artwork. */
+:root {
+  --wedding-watercolor-pink: #f9cfdd;
+  --wedding-watercolor-soft: #ffe3ec;
+  --wedding-watercolor-light: #fff0f5;
+}
+
+/* Soft watercolor-like blush clouds, composed entirely of CSS gradients.
+   Existing rose corner decorations remain above this background. */
+.guest-phone {
+  background-color: var(--wedding-watercolor-pink);
+  background-image:
+    radial-gradient(ellipse 65% 27% at 95% 17%, rgba(240, 124, 165, .28), transparent 82%),
+    radial-gradient(ellipse 74% 31% at 3% 38%, rgba(245, 146, 181, .23), transparent 81%),
+    radial-gradient(ellipse 69% 29% at 94% 68%, rgba(232, 126, 165, .24), transparent 84%),
+    radial-gradient(ellipse 77% 30% at 6% 92%, rgba(235, 125, 164, .22), transparent 83%),
+    linear-gradient(165deg, var(--wedding-watercolor-light) 0%, var(--wedding-watercolor-soft) 41%, #f9d1df 77%, #ffe8ef 100%);
+}
+
+/* Match the surrounding desktop frame without affecting any dimensions. */
+.guest-app {
+  background: radial-gradient(ellipse at 50% 18%, #ffe6ee, #efbbcf);
+}
+
+/* Keep the administration's established panels and maroon navigation intact;
+   only replace the broad off-white workspace canvas. */
+.admin-layout {
+  background-color: #fbe0e9;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 85% 8%, rgba(242, 162, 188, .2), transparent 85%),
+    linear-gradient(165deg, #fff0f5, #f9d7e3);
+}

@@ -1,0 +1,44 @@
+name: Wedding database health check
+
+on:
+  schedule:
+    # 10:17, 16:17, 22:17, 04:17 Philippine time (UTC+8).
+    # Schedules can be delayed or skipped; this cannot guarantee Supabase won't pause.
+    - cron: '17 2,8,14,20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wedding-database-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'marvincarmela/Marvin-Carmela-Wedding'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only Supabase health query
+        env:
+          PROJECT_URL: ${{ secrets.WEDDING_SUPABASE_URL }}
+          SERVICE_ROLE_KEY: ${{ secrets.WEDDING_SUPABASE_SERVICE_ROLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${PROJECT_URL:-}" || -z "${SERVICE_ROLE_KEY:-}" ]]; then
+            echo "::error::Add WEDDING_SUPABASE_URL and WEDDING_SUPABASE_SERVICE_ROLE_KEY to GitHub Actions secrets."
+            exit 1
+          fi
+          if [[ ! "$PROJECT_URL" =~ ^https://[a-zA-Z0-9-]+\.supabase\.co/?$ ]]; then
+            echo "::error::WEDDING_SUPABASE_URL must be the official https://PROJECT.supabase.co URL."
+            exit 1
+          fi
+          endpoint="${PROJECT_URL%/}/rest/v1/wedding_content_revision?select=revision&limit=1"
+          status="$(curl --silent --show-error --connect-timeout 15 --max-time 30 --retry 2 --retry-delay 3             --output /dev/null --write-out '%{http_code}'             -H "apikey: $SERVICE_ROLE_KEY"             -H "Authorization: Bearer $SERVICE_ROLE_KEY"             -H "Accept: application/json" "$endpoint")"
+          if [[ "$status" != 200 ]]; then
+            echo "::error::Supabase database check failed (HTTP $status). Check project status, credentials, and SQL migration 005."
+            exit 1
+          fi
+          echo "Supabase database responded successfully to a read-only request."

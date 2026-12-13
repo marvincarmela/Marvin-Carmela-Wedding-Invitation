@@ -1,0 +1,15 @@
+MARVIN & CARMELA — ALL-PAGES FLORAL DESIGN UPDATE
+
+Applied to the supplied existing project:
+- Added a shared rose-corner theme stylesheet loaded after the existing design styles.
+- Updated the guest page shell to render four complete rose-cluster decorations on the guest pages.
+- Used the existing transparent maroon-rose-cluster-top-left.png asset for all floral corners, with contain sizing and mirrored/rotated placements.
+- Updated the PIN/admin-entry screen background and corner decorations to use the pink watercolor canvas and complete rose asset.
+- Applied a soft watercolor canvas and subtle floral corner accents to the admin workspace without changing its navigation or controls.
+- Kept the dedicated My Invitation flower frame and ensured its flower images use contain sizing.
+- Preserved the existing single wedding-rings image on Home and the single ring ornament on My Invitation.
+
+No routes, React state, API handlers, Supabase schema, database, authentication, guest data, or business logic were intentionally changed.
+
+FONT ASSET NOTE:
+The archive does not include public/fonts/Halimum.woff2. The existing stylesheet references this path and uses its existing Allura/Great Vibes fallback until the licensed Halimum webfont file is added. Alice remains the ordinary-text font through the existing Google Fonts import.

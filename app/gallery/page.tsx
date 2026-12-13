@@ -1,0 +1,2 @@
+import {GuestShell,SectionHeading} from '@/components/guest-shell';import {guestOnly} from '@/lib/page-auth';import {getPublishedPhotos} from '@/lib/data';import {GalleryGrid} from '@/components/gallery-grid';
+export default async function Gallery(){await guestOnly();const photos=await getPublishedPhotos();return <GuestShell title="Gallery"><SectionHeading eyebrow="CAPTURED MEMORIES" title="Photo Gallery"/><GalleryGrid photos={photos}/></GuestShell>}

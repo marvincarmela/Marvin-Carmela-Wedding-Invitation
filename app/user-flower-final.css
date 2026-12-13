@@ -1,0 +1,88 @@
+
+/* FINAL USER FLOWER UPDATE — use only the supplied complete red-rose cluster.
+   The artwork is always contained; no flower is cropped or stretched. */
+.guest-floral::before,.guest-floral::after,
+.entry-page::before,.entry-page::after,
+.entry-card::before,.entry-card::after,
+.wedding-rose-corner{display:none!important;content:none!important;background-image:none!important}
+
+.guest-floral{inset:61px 0 0!important;z-index:0!important;overflow:visible!important}
+.guest-flower{
+  position:absolute!important;display:block!important;
+  width:clamp(112px,37%,154px)!important;height:auto!important;
+  max-width:42%!important;object-fit:contain!important;
+  background:none!important;opacity:.98!important;
+  filter:drop-shadow(0 3px 3px rgba(75,20,41,.10))!important;
+}
+.guest-floral .flower-a{top:5px!important;left:5px!important;right:auto!important;bottom:auto!important}
+.guest-floral .flower-d{right:5px!important;bottom:5px!important;left:auto!important;top:auto!important;transform:rotate(180deg)!important}
+
+.invitation-flower-frame{position:absolute!important;inset:0!important;overflow:hidden!important;pointer-events:none!important}
+.invitation-flower{
+  position:absolute!important;display:block!important;
+  width:clamp(118px,37%,164px)!important;height:auto!important;
+  max-width:43%!important;object-fit:contain!important;
+  background:none!important;opacity:1!important;
+  filter:drop-shadow(0 3px 4px rgba(75,20,41,.10))!important;
+}
+.invitation-flower-a{top:7px!important;left:7px!important;right:auto!important;bottom:auto!important}
+.invitation-flower-d{right:7px!important;bottom:7px!important;left:auto!important;top:auto!important;transform:rotate(180deg)!important}
+
+/* Home page: one single wedding ring ornament and two complete rose clusters. */
+.home-floral-decor{
+  position:absolute!important;inset:61px 0 0!important;z-index:0!important;
+  pointer-events:none!important;overflow:hidden!important;
+}
+.home-flower{
+  position:absolute!important;display:block!important;width:clamp(112px,34%,148px)!important;
+  height:auto!important;max-width:40%!important;object-fit:contain!important;
+  filter:drop-shadow(0 3px 4px rgba(75,20,41,.10))!important;
+}
+.home-flower-top{top:7px!important;left:6px!important}
+.home-flower-bottom{right:6px!important;bottom:7px!important;transform:rotate(180deg)!important}
+.wedding-original-home .home-welcome .rings-art{
+  display:block!important;width:min(190px,58%)!important;height:52px!important;
+  object-fit:contain!important;margin:0 auto 8px!important;
+}
+.wedding-original-home .home-welcome{position:relative;z-index:1}
+.wedding-original-home .home-grid,.wedding-original-home .guest-greeting{position:relative;z-index:1}
+
+/* PIN/login and opening screens use the supplied bouquet rather than cropped
+   fragments from the old splash artwork. */
+.entry-page{isolation:isolate!important}
+.entry-page:before,.entry-page:after{
+  display:block!important;content:""!important;position:fixed!important;
+  width:clamp(130px,25vw,220px)!important;height:clamp(100px,20vw,170px)!important;
+  background:url('/assets/user-red-rose-cluster.png') center/contain no-repeat!important;
+  opacity:.92!important;z-index:0!important;pointer-events:none!important;
+}
+.entry-page:before{top:5px!important;left:5px!important}
+.entry-page:after{right:5px!important;bottom:5px!important;transform:rotate(180deg)!important}
+.entry-card:before,.entry-card:after{
+  display:block!important;content:""!important;position:absolute!important;
+  width:116px!important;height:88px!important;
+  background:url('/assets/user-red-rose-cluster.png') center/contain no-repeat!important;
+  opacity:.95!important;z-index:0!important;pointer-events:none!important;
+}
+.entry-card:before{top:4px!important;left:4px!important}
+.entry-card:after{right:4px!important;bottom:4px!important;transform:rotate(180deg)!important}
+.entry-card{overflow:hidden!important}
+.entry-card>*{z-index:1!important;position:relative!important}
+
+.splash-art{background-image:radial-gradient(ellipse at center,#f9e6ec 0%,#b96d82 72%,#5b102c 100%)!important}
+.splash-art:before,.splash-art:after{
+  content:""!important;position:absolute!important;display:block!important;
+  width:min(34%,230px)!important;aspect-ratio:393/299!important;
+  background:url('/assets/user-red-rose-cluster.png') center/contain no-repeat!important;
+  pointer-events:none!important;z-index:1!important;
+}
+.splash-art:before{top:2%;left:1%}
+.splash-art:after{right:1%;bottom:2%;transform:rotate(180deg)!important}
+.splash-live,.splash-art .opening-cta{position:relative;z-index:2!important}
+
+@media(max-width:470px){
+  .guest-flower{width:clamp(98px,36%,132px)!important}
+  .invitation-flower{width:clamp(102px,35%,132px)!important}
+  .home-flower{width:clamp(100px,34%,126px)!important}
+  .entry-card:before,.entry-card:after{width:92px!important;height:70px!important}
+}

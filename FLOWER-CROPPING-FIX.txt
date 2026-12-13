@@ -1,0 +1,16 @@
+MARVIN & CARMELA — FLOWER CROPPING FIX
+
+Updated app/approved-wedding-design.css only.
+
+Changes:
+- Replaced cropped PIN/login page corner artwork with the supplied complete red-rose cluster asset.
+- Moved background roses inward from viewport edges so petals and leaves remain visible.
+- Replaced the PIN card corner decorations with complete transparent rose-cluster assets.
+- Removed overflow clipping from the PIN page/card decoration areas.
+- Adjusted Home and My Invitation floral positions and sizes so corner clusters stay inside their safe areas on desktop and mobile.
+
+No application logic, authentication, PIN flow, Supabase configuration, database schema, guest data, API routes, or system functionality was changed.
+
+Build verification:
+- Source archive integrity checked.
+- Full Next.js build was not run because dependencies are not installed in this extracted project workspace.

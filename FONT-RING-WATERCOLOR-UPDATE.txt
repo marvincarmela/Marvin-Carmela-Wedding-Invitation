@@ -1,0 +1,15 @@
+MARVIN & CARMELA — FONT / RING / WATERCOLOR UPDATE
+
+Based on the previous Marvin-Carmela-Wedding-RedRose-Flower-Design project.
+
+Applied:
+- Alice is the normal text font via Google Fonts.
+- Halimun is the requested script font family name, with Allura / Great Vibes as a graceful fallback.
+- The uploaded ring artwork (image 3) replaces the drawn ring ornaments in guest shell, home welcome, and My Invitation.
+- The uploaded watercolor background (image 4) is applied across guest and admin workspaces.
+- Existing red rose floral assets from the previous update are retained.
+
+Halimun font note:
+The Halimun font by Creatype Studio is marked free for personal use only on DaFont, with commercial/corporate use requiring a separate license. The exact Halimun font file is not included in this ZIP. If you have a properly licensed Halimun.ttf / Halimun.woff2 file, place it in public/fonts and add an @font-face rule in app/design-refresh.css. Until then, Allura is the browser fallback; Alice and all supplied image assets are included/loaded as configured.
+
+No database, authentication, API, admin functionality, route logic, or guest data flow was intentionally changed.

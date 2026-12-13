@@ -1,0 +1,98 @@
+{
+ "2": [
+  {
+   "name": "marvin",
+   "x": 18.018,
+   "y": 44.475,
+   "w": 67.067,
+   "h": 9.945,
+   "n": 6,
+   "ms": 115,
+   "delay": 0,
+   "src": "/assets/scroll/txt/p2-marvin.png"
+  },
+  {
+   "name": "amp",
+   "x": 46.847,
+   "y": 55.58,
+   "w": 7.908,
+   "h": 2.762,
+   "n": 1,
+   "ms": 300,
+   "delay": 650,
+   "src": "/assets/scroll/txt/p2-amp.png"
+  },
+  {
+   "name": "carmela",
+   "x": 15.015,
+   "y": 55.249,
+   "w": 72.573,
+   "h": 9.116,
+   "n": 7,
+   "ms": 115,
+   "delay": 950,
+   "src": "/assets/scroll/txt/p2-carmela.png"
+  }
+ ],
+ "3": [
+  {
+   "name": "attire",
+   "x": 14.216,
+   "y": 21.665,
+   "w": 72.059,
+   "h": 4.024,
+   "n": 20,
+   "ms": 75,
+   "delay": 0,
+   "src": "/assets/scroll/txt/p3-attire.png"
+  }
+ ],
+ "6": [
+  {
+   "name": "days",
+   "x": 16.495,
+   "y": 37.587,
+   "w": 64.948,
+   "h": 8.353,
+   "n": 8,
+   "ms": 110,
+   "delay": 0,
+   "src": "/assets/scroll/txt/p6-days.png"
+  },
+  {
+   "name": "see",
+   "x": 23.505,
+   "y": 89.617,
+   "w": 52.99,
+   "h": 5.626,
+   "n": 14,
+   "ms": 85,
+   "delay": 0,
+   "src": "/assets/scroll/txt/p6-see.png"
+  }
+ ],
+ "7": [
+  {
+   "name": "celebration",
+   "x": 34.896,
+   "y": 36.867,
+   "w": 54.167,
+   "h": 4.77,
+   "n": 11,
+   "ms": 85,
+   "delay": 0,
+   "src": "/assets/scroll/txt/p7-celebration.png"
+  },
+  {
+   "name": "garden",
+   "x": 8.958,
+   "y": 64.664,
+   "w": 80.417,
+   "h": 5.418,
+   "n": 21,
+   "ms": 60,
+   "delay": 0,
+   "src": "/assets/scroll/txt/p7-garden.png"
+  }
+ ]
+}

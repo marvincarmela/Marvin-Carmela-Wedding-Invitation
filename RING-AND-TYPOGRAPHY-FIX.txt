@@ -1,0 +1,12 @@
+MARVIN & CARMELA — INVITATION PATCH
+
+- Removed the extra shared wedding-ring ornament from the My Invitation route. The invitation page keeps its own single centered ring illustration.
+- Updated the invitation script-font family reference to Halimum (with Allura / Great Vibes fallbacks).
+- Added the Alice Google Font import for ordinary text.
+- Kept the existing flower artwork, watercolor background, invitation content, dynamic guest name, wedding date/time data, layout, colors, and system functionality unchanged.
+
+FONT NOTE:
+The project did not contain a Halimum font file. The CSS now requests the Halimum family, but the browser will use the listed fallback unless the Halimum font is installed or its licensed font file is added to the project.
+
+VALIDATION NOTE:
+TypeScript validation could not complete because npm dependency installation did not finish in this environment; the source archive is preserved and the targeted edits are limited to the invitation shell and font declarations.

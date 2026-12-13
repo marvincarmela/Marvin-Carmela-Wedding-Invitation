@@ -1,0 +1,29 @@
+name: Validate wedding backup automation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/wedding-*.yml'
+      - 'scripts/backup_wedding_*'
+      - '.github/workflows/backup-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate database shell script
+        run: bash -n scripts/backup_wedding_database.sh
+      - name: Check workflow YAML parses
+        run: |
+          python3 -m pip install --quiet PyYAML
+          python3 - <<'PY'
+          import pathlib
+          import yaml
+          for p in pathlib.Path(".github/workflows").glob("wedding-*.yml"):
+              data=yaml.safe_load(p.read_text())
+              assert isinstance(data,dict) and "jobs" in data, p
+              print("Validated:",p)
+          PY

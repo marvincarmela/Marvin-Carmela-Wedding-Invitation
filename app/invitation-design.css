@@ -1,0 +1,135 @@
+/* A bespoke editorial invitation layout. Scoped only to /invitation. */
+.wedding-invitation-page.guest-app{
+  min-height:100svh!important;padding:0!important;align-items:stretch!important;justify-content:center!important;
+  background:radial-gradient(ellipse at 50% 15%,#fff9fa 0,#f9dce6 58%,#efc1d1 100%)!important;
+}
+.wedding-invitation-page .guest-phone{
+  width:min(100%,860px)!important;max-width:860px!important;min-height:100svh!important;height:auto!important;
+  border:3px solid #d6ad70!important;border-radius:0!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#fff7f7 0%,#ffe8ed 48%,#fff6f4 100%)!important;
+  box-shadow:0 0 0 5px #fff8ef,0 22px 70px #59112c28!important;
+}
+.wedding-invitation-page .guest-topbar{
+  height:86px!important;flex-basis:86px!important;padding:0 clamp(20px,5vw,48px)!important;
+  background:linear-gradient(105deg,#51091f 0%,#84143d 48%,#50091f 100%)!important;
+  border-bottom:2px solid #d9b477!important;color:#fff8f3!important;
+}
+.wedding-invitation-page .guest-topbar strong{
+  font-family:'Cormorant Garamond',Georgia,serif!important;font-size:clamp(25px,4vw,34px)!important;
+  font-weight:600!important;letter-spacing:.015em!important;
+}
+.wedding-invitation-page .guest-topbar::before,.wedding-invitation-page .guest-topbar::after{color:#f1d5a5!important;top:33px!important}
+.wedding-invitation-page .guest-floral,.wedding-invitation-page .wedding-rose-corner{display:none!important}
+.wedding-invitation-page .guest-main{
+  position:relative!important;isolation:isolate!important;flex:1!important;min-height:calc(100svh - 158px)!important;
+  padding:clamp(32px,6vw,66px) clamp(24px,8vw,92px) 58px!important;
+  display:flex!important;justify-content:center!important;align-items:stretch!important;
+  background:
+   radial-gradient(ellipse at 12% 8%,#fff 0,transparent 30%),
+   radial-gradient(ellipse at 88% 90%,#fff4f5 0,transparent 34%),
+   linear-gradient(145deg,#fff8f7 0%,#ffe8ed 48%,#fff4f4 100%)!important;
+}
+.wedding-invitation-page .guest-main::before{
+  content:""!important;position:absolute!important;inset:16px!important;z-index:-1!important;display:block!important;
+  border:1px solid #d8b475!important;border-radius:4px!important;outline:1px solid #d8b475!important;outline-offset:5px!important;
+  background:linear-gradient(135deg,#fff9f7aa,#ffeef1aa)!important;pointer-events:none!important;
+}
+.wedding-invitation-page .guest-main::after{content:""!important;position:absolute!important;inset:24px!important;z-index:-1!important;border:1px solid #e8cfaa!important;display:block!important;pointer-events:none!important}
+.wedding-invitation-page .guest-main:has(.invitation-stationery)::before{border-radius:2px!important}
+.wedding-invitation-page .invitation-stationery{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;width:100%!important;max-width:690px!important;
+  min-height:calc(100svh - 250px)!important;margin:auto!important;padding:0!important;
+  border:1px solid #d4aa6a!important;border-radius:3px!important;
+  background:linear-gradient(180deg,#fff8f7 0%,#ffedf0 52%,#fff6f3 100%)!important;
+  box-shadow:0 15px 36px #70153618,inset 0 0 0 5px #fff9f1,inset 0 0 0 6px #e7c894!important;
+  text-align:center!important;
+}
+.wedding-invitation-page .invitation-stationery::before,.wedding-invitation-page .invitation-stationery::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(150px,31vw,280px);height:clamp(150px,31vw,280px);
+  background:url('/assets/red-rose-corner.png') left top/contain no-repeat;opacity:.96;
+}
+.wedding-invitation-page .invitation-stationery::before{top:-8px;left:-8px}
+.wedding-invitation-page .invitation-stationery::after{right:-8px;bottom:-8px;transform:rotate(180deg)}
+.wedding-invitation-page .invitation-stationery-inner{
+  width:min(100%,590px);min-height:inherit;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,5vw,55px) 38px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;
+}
+.wedding-invitation-page .invitation-top-art{height:86px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.wedding-invitation-page .invitation-ring-art{width:190px;height:88px;overflow:visible;filter:drop-shadow(0 3px 3px #a56c3822)}
+.wedding-invitation-page .invitation-eyebrow{
+  margin:0 0 12px!important;color:#67132f!important;font:600 clamp(13px,2.1vw,18px)/1.5 Georgia,serif!important;
+  letter-spacing:.19em!important;text-transform:uppercase!important;
+}
+.wedding-invitation-page .invitation-couple{
+  max-width:100%;margin:0 auto!important;color:#690d32!important;
+  font-family:'Halimum','Allura','Great Vibes',cursive!important;font-size:clamp(66px,11vw,108px)!important;
+  font-weight:400!important;line-height:.88!important;letter-spacing:-.025em!important;text-wrap:balance!important;
+  text-shadow:0 1px 0 #fff!important;
+}
+.wedding-invitation-page .invitation-ornamental-divider{width:min(290px,76%);display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 20px;color:#76183b}
+.wedding-invitation-page .invitation-ornamental-divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,#b78a4f 45%,#d5b276)}
+.wedding-invitation-page .invitation-ornamental-divider span:last-child{transform:scaleX(-1)}
+.wedding-invitation-page .invitation-ornamental-divider b{font:normal 35px/1 Georgia,serif;color:#741334}
+.wedding-invitation-page .invitation-guest{
+  margin:0 auto 12px!important;color:#711337!important;font-family:'Halimum','Allura','Great Vibes',cursive!important;
+  font-size:clamp(43px,7.6vw,68px)!important;font-weight:400!important;line-height:1.12!important;
+}
+.wedding-invitation-page .invitation-message{
+  max-width:520px;margin:0 auto!important;color:#4e2031!important;
+  font:400 clamp(16px,2.2vw,21px)/1.55 Georgia,'Times New Roman',serif!important;
+  text-align:center!important;text-wrap:pretty;
+}
+.wedding-invitation-page .invitation-flourish{display:flex;align-items:center;gap:17px;margin:24px auto 26px;color:#b58b50}
+.wedding-invitation-page .invitation-flourish span{font:32px/1 Georgia,serif}
+.wedding-invitation-page .invitation-flourish i{font-style:normal;font-size:17px;color:#8b5b39}
+.wedding-invitation-page .invitation-details{width:min(100%,540px);display:grid;gap:12px;margin:0 auto}
+.wedding-invitation-page .invitation-detail-row{
+  min-height:64px;display:flex;align-items:center;justify-content:center;gap:19px;padding:12px 20px;
+  border:1.5px solid #c69b5e;border-radius:999px;background:linear-gradient(110deg,#fffaf7,#fff0f1 55%,#fff8f4);
+  box-shadow:inset 0 0 0 3px #fffdf8,0 4px 10px #67112b10;color:#4c172b;
+  font:500 clamp(16px,2.2vw,21px)/1.35 Georgia,'Times New Roman',serif;
+}
+.wedding-invitation-page .invitation-detail-row svg{flex:none;color:#771438;stroke-width:1.8}
+.wedding-invitation-page .invitation-with-love{margin:0 0 5px!important;color:#542034!important;font:400 22px/1.4 Georgia,serif!important}
+.wedding-invitation-page .invitation-signoff{margin:0 auto!important;color:#6e1034!important;font:400 clamp(52px,9vw,82px)/1.02 'Halimum','Allura','Great Vibes',cursive!important;text-wrap:balance}
+.wedding-invitation-page .invitation-bottom-seal{
+  position:relative;z-index:2;display:grid;place-items:center;height:55px;margin:0 auto 4px;width:100%;
+  color:#e8c78e;font:28px Georgia,serif;background:linear-gradient(90deg,transparent,#680d30 22%,#760f37 50%,#680d30 78%,transparent);
+}
+.wedding-invitation-page .guest-footer{
+  min-height:76px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:16px!important;background:linear-gradient(100deg,#4b071e,#7c1239 50%,#4b071e)!important;
+  border-top:2px solid #d8b375!important;color:#f8e7d0!important;
+  font:500 12px/1.3 Georgia,serif!important;letter-spacing:.24em!important;text-transform:uppercase!important;
+}
+@media(max-width:600px){
+ .wedding-invitation-page .guest-phone{width:100%!important;min-height:100svh!important;border:0!important;box-shadow:none!important}
+ .wedding-invitation-page .guest-topbar{height:68px!important;flex-basis:68px!important;padding:0 17px!important}
+ .wedding-invitation-page .guest-topbar strong{font-size:25px!important}
+ .wedding-invitation-page .guest-main{min-height:calc(100svh - 138px)!important;padding:20px 14px 24px!important}
+ .wedding-invitation-page .guest-main::before{inset:9px!important;outline-offset:3px!important}
+ .wedding-invitation-page .guest-main::after{inset:15px!important}
+ .wedding-invitation-page .invitation-stationery{min-height:calc(100svh - 188px)!important}
+ .wedding-invitation-page .invitation-stationery-inner{padding:42px 20px 30px!important}
+ .wedding-invitation-page .invitation-top-art{height:64px;margin-bottom:9px}
+ .wedding-invitation-page .invitation-ring-art{width:150px;height:70px}
+ .wedding-invitation-page .invitation-eyebrow{font-size:12px!important;letter-spacing:.14em!important}
+ .wedding-invitation-page .invitation-couple{font-size:clamp(58px,15vw,78px)!important}
+ .wedding-invitation-page .invitation-ornamental-divider{margin:16px auto 14px}
+ .wedding-invitation-page .invitation-guest{font-size:clamp(39px,10vw,51px)!important}
+ .wedding-invitation-page .invitation-message{font-size:16px!important}
+ .wedding-invitation-page .invitation-flourish{margin:17px auto 18px}
+ .wedding-invitation-page .invitation-detail-row{min-height:54px;padding:9px 12px;gap:12px;font-size:16px}
+ .wedding-invitation-page .invitation-detail-row svg{width:21px;height:21px}
+ .wedding-invitation-page .invitation-with-love{font-size:19px!important}
+ .wedding-invitation-page .invitation-signoff{font-size:clamp(48px,12vw,64px)!important}
+ .wedding-invitation-page .invitation-stationery::before,.wedding-invitation-page .invitation-stationery::after{width:155px;height:155px}
+ .wedding-invitation-page .invitation-bottom-seal{height:44px}
+}
+@media(max-height:760px) and (min-width:601px){
+ .wedding-invitation-page .guest-main{padding-top:24px!important;padding-bottom:24px!important}
+ .wedding-invitation-page .invitation-stationery-inner{padding-top:28px!important;padding-bottom:22px!important}
+ .wedding-invitation-page .invitation-top-art{height:60px}
+ .wedding-invitation-page .invitation-ornamental-divider{margin:13px auto}
+ .wedding-invitation-page .invitation-flourish{margin:14px auto}
+}

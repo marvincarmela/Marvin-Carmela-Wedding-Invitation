@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none">
+ <defs>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87966b"/><stop offset="1" stop-color="#344b35"/></linearGradient>
+  <radialGradient id="pink"><stop stop-color="#fff0f2"/><stop offset=".55" stop-color="#f49bb3"/><stop offset="1" stop-color="#a92350"/></radialGradient>
+  <radialGradient id="wine"><stop stop-color="#e95d87"/><stop offset=".6" stop-color="#9d1640"/><stop offset="1" stop-color="#4c0924"/></radialGradient>
+  <linearGradient id="goldleaf"><stop stop-color="#e8c88e"/><stop offset="1" stop-color="#8d7547"/></linearGradient>
+ </defs>
+ <g stroke="#536b48" stroke-width="3" stroke-linecap="round">
+  <path d="M14 12Q100 80 210 220M40 4Q125 58 280 145M10 110Q100 150 190 278" fill="none"/>
+ </g>
+ <g fill="url(#leaf)" stroke="#e1c78f" stroke-width="1.2">
+  <path d="M45 34Q2 3 6 60Q32 70 45 34ZM84 67Q44 31 42 84Q67 97 84 67ZM125 105Q87 64 78 118Q103 137 125 105ZM168 145Q126 110 122 162Q148 179 168 145ZM205 186Q170 152 156 204Q185 222 205 186ZM86 37Q100 -2 129 34Q116 58 86 37ZM139 80Q153 38 184 72Q168 101 139 80ZM186 119Q210 79 231 118Q207 145 186 119Z"/>
+  <path d="M245 70Q213 24 267 18Q284 46 245 70ZM286 112Q258 70 311 62Q326 94 286 112Z" fill="url(#goldleaf)"/>
+ </g>
+ <g transform="translate(90 100)">
+  <g fill="url(#pink)" stroke="#fbd4dc" stroke-width="2">
+   <ellipse cy="-34" rx="26" ry="39"/><ellipse cy="34" rx="26" ry="39"/><ellipse cx="-34" rx="39" ry="26"/><ellipse cx="34" rx="39" ry="26"/>
+   <ellipse cx="-24" cy="-24" rx="27" ry="36" transform="rotate(-42 -24 -24)"/><ellipse cx="24" cy="-24" rx="27" ry="36" transform="rotate(42 24 -24)"/><ellipse cx="-24" cy="24" rx="27" ry="36" transform="rotate(42 -24 24)"/><ellipse cx="24" cy="24" rx="27" ry="36" transform="rotate(-42 24 24)"/>
+  </g><path d="M-13 4Q-27 -17 -7 -24Q10 -31 19 -12Q27 4 7 17Q-8 25 -13 4Z" fill="#9f1944" stroke="#f6b5c6" stroke-width="3"/><path d="M-5 0Q-7 -12 5 -13Q15 -9 8 2Q2 10 -5 0Z" fill="#f8c2cf"/>
+ </g>
+ <g transform="translate(230 208) scale(.72)">
+  <g fill="url(#wine)" stroke="#e7a1b5" stroke-width="2"><ellipse cy="-32" rx="25" ry="38"/><ellipse cy="32" rx="25" ry="38"/><ellipse cx="-32" rx="38" ry="25"/><ellipse cx="32" rx="38" ry="25"/><ellipse cx="-21" cy="-21" rx="26" ry="34" transform="rotate(-42 -21 -21)"/><ellipse cx="21" cy="-21" rx="26" ry="34" transform="rotate(42 21 -21)"/><ellipse cx="-21" cy="21" rx="26" ry="34" transform="rotate(42 -21 21)"/><ellipse cx="21" cy="21" rx="26" ry="34" transform="rotate(-42 21 21)"/></g><path d="M-12 3Q-20 -14 -3 -22Q15 -25 18 -7Q19 10 1 15Q-10 14 -12 3Z" fill="#f5a2b8" stroke="#f8cbd5" stroke-width="3"/>
+ </g>
+ <g fill="#fff5ec" stroke="#d8b47a" stroke-width="1.5"><circle cx="35" cy="175" r="8"/><circle cx="55" cy="192" r="5"/><circle cx="300" cy="36" r="8"/><circle cx="321" cy="54" r="5"/><circle cx="178" cy="25" r="6"/></g>
+</svg>
