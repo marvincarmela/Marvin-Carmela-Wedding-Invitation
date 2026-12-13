@@ -679,3 +679,12 @@ body .entry-page::after{width:min(54vw,312px)!important;height:min(61.4vw,355px)
 
 /* v64 - admin: with only 3 sections the sidebar must still fill the screen height (desktop) and stay put while the page scrolls */
 @media(min-width:761px){body .admin-sidebar{position:sticky;top:0;align-self:start;height:100svh!important;min-height:100svh!important;overflow-y:auto}}
+
+/* v66 - /home: the time is highlighted (white + baby pink badge), church picture with a "VIEW LOCATION" tag, then the venue + address */
+.fl .fl-time{display:inline;padding:.5em 1.25em;border-radius:999px;color:#7a0d1d;background:linear-gradient(180deg,#fff 0%,#ffeaf1 100%);border:calc(2.5 * var(--u)) solid #f7bfd1;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(214,98,138,.28);animation:flTimeGlow 3.2s ease-in-out infinite}
+@keyframes flTimeGlow{0%,100%{box-shadow:0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(214,98,138,.26),0 0 0 0 rgba(247,170,198,0)}50%{box-shadow:0 calc(6 * var(--u)) calc(22 * var(--u)) rgba(214,98,138,.38),0 0 0 calc(9 * var(--u)) rgba(247,170,198,.4)}}
+.fl .fl-church{position:relative;display:block;box-sizing:border-box;padding:calc(12 * var(--u));background:#fff;border-radius:calc(34 * var(--u));box-shadow:0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(122,13,29,.22),0 0 0 calc(8 * var(--u)) rgba(255,214,228,.6);text-decoration:none;color:#7a0d1d;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.fl .fl-church img{display:block;width:100%;height:auto;max-width:none;border-radius:calc(24 * var(--u));pointer-events:none}
+.fl .fl-church .fl-church-tag{position:absolute;left:50%;bottom:calc(-26 * var(--u));transform:translateX(-50%);display:inline-flex;align-items:center;gap:calc(9 * var(--u));white-space:nowrap;padding:calc(11 * var(--u)) calc(28 * var(--u));border-radius:999px;background:#fff;border:calc(2.5 * var(--u)) solid #f7bfd1;color:#7a0d1d;font-size:calc(25 * var(--u));font-weight:700;letter-spacing:.14em;line-height:1.1;box-shadow:0 calc(5 * var(--u)) calc(16 * var(--u)) rgba(122,13,29,.2)}
+.fl .fl-church .fl-church-tag svg{width:calc(27 * var(--u));height:calc(27 * var(--u));fill:#c8374f;flex:none}
+@media (prefers-reduced-motion:reduce){.fl .fl-time{animation:none}}

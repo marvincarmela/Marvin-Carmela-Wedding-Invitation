@@ -119,3 +119,14 @@ Put your video at public/video/on-this-day.mp4 (H.264 + AAC, ideally 10-25 MB). 
 - Sidebar (components/admin-shell.tsx) shows only Dashboard, Guest Management, Photo Gallery + Sign Out. The dashboard cards for Program Events / Dress Code / Wedding Details are gone.
 - /admin/program, /admin/dress-code and /admin/details now just redirect to /admin (components, API routes and database content are untouched, so the guest pages keep showing what is already saved). To bring a section back: add it to `nav` in admin-shell.tsx and restore its page.tsx (it was `adminOnly()` + `<AdminShell>` + the *-admin component).
 - Desktop sidebar is sticky and full height so it still looks right with only 3 links.
+
+## v65 - entourage: Principal Sponsors in two columns
+- As in the user's own picture: the 6 men (centred in the left column, x=62..422) and the 6 women (left-aligned in the right column, from x=454) sit side by side under "Principal Sponsors" instead of one list under the other.
+- Best Man / Maid of Honor and Groom's Men / Bride's Maids now share the same two column centres (245 and 606) with boxes wide enough (380) that no name overflows (an overflowing centred line starts at the box edge and looks left-aligned).
+- Because the block is ~209 design px shorter: new cut `[8690, 1769]` in CUTS (everything below moves up), later cuts +209, card height 1598 -> 1389.
+
+## v66 - /home invitation: highlighted time + church picture
+- "At one o'clock in the afternoon" is now a highlighted white + baby-pink badge (`.fl-time`, bold Bodoni, soft pulsing glow; no animation for reduced motion).
+- New picture `public/assets/flow/church.webp` (Archdiocesan Shrine of the Immaculate Heart of Mary) in a white rounded frame with a "VIEW LOCATION" tag; tapping it opens the shrine in Google Maps (search link `MAPS_URL` in `app/home/page.tsx`).
+- Order now: date -> time badge -> church picture -> venue name + address.
+- `CHURCH = 535` in `app/home/page.tsx` is the extra height added for the picture; every cut below the invitation is reduced by it (the first one moved to 4100), so everything lower on the page moves down by the same amount.

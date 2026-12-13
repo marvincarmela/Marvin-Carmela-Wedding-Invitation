@@ -19,9 +19,14 @@ const FLOW_HEIGHT = 12330;
 const u = (n: number) => `calc(${n} * var(--u))`;
 // The Canva video has big empty stretches between the parts (they were filled by the soundtrack block / falling petals); here those stretches are
 // shortened. Y() turns a position of the 886-wide Canva layout into the position used here (each cut = the empty space removed above that line).
-const CUTS: [number, number][] = [[2700, 720], [3900, 1140], [5800, 1560], [10300, 1960], [11400, 2340]];
+// (the 8690 cut = the principal sponsors are now two columns side by side, so everything below moves up by 209)
+// (CHURCH = extra room added under the invitation text for the church picture; every cut below the invitation is reduced by it, so everything lower moves down)
+const CHURCH = 535;
+const CUTS: [number, number][] = [[2700, 720], [4100, 1140 - CHURCH], [5800, 1560 - CHURCH], [8690, 1769 - CHURCH], [10300, 2169 - CHURCH], [11400, 2549 - CHURCH]];
 const Y = (y: number) => y - (CUTS.filter(([at]) => y >= at).pop()?.[1] ?? 0);
 const SZ = sizes as Record<string, number>;
+// Tapping the church picture opens the shrine in Google Maps (a plain search link, so it never goes out of date)
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Archdiocesan Shrine of the Immaculate Heart of Mary, 18 De Julio Street, Poblacion Ward III, Minglanilla, Cebu');
 
 // Falling rose petals drawn over everything (pure CSS). The petals are the real ones from the Canva video (public/assets/flow/petal-*.webp).
 // Each: [picture, left %, length in % of the page width, fall seconds, delay seconds, sideways drift (vw), start angle]
@@ -135,10 +140,23 @@ export default async function Home() {
           <Txt id="d1" grp="dt" cy={3321} def={25} cls="fl-bod fl-reg" ls={0.2} x={0} w={410} align="right" target={210} delay={200}>THURSDAY |</Txt>
           <Txt id="d8" cy={3321} def={128} cls="fl-bod fl-reg" x={393} w={100} target={50} delay={300}>8</Txt>
           <Txt id="d2" grp="dt" cy={3321} def={25} cls="fl-bod fl-reg" ls={0.2} x={528} w={300} align="left" target={175} delay={400}>| JAN 2027</Txt>
-          <Txt id="a1" grp="addr" cy={3401} def={23} cls="fl-bod fl-reg" ls={0.04} target={413} delay={300}>At one o&apos;clock in the afternoon</Txt>
-          <Txt id="a2" grp="addr" cy={3431} def={23} cls="fl-bod fl-reg" ls={0.04} target={732} delay={400}>Archdiocesan Shrine of the Immaculate Heart of Mary</Txt>
-          <Txt id="a3" grp="addr" cy={3463} def={23} cls="fl-bod fl-reg" ls={0.04} target={560} delay={500}>@ 18 De Julio Street, Poblacion Ward III,</Txt>
-          <Txt id="a4" grp="addr" cy={3496} def={23} cls="fl-bod fl-reg" ls={0.04} target={315} delay={600}>Minglanilla, 6046 Cebu</Txt>
+          {/* the time is highlighted (white + baby-pink badge) so guests see it first, then the church picture, then the venue + address */}
+          <Txt id="time" cy={3425} def={34} cls="fl-bod fl-b" ls={0.04} delay={300}><span className="fl-time">At one o&apos;clock in the afternoon</span></Txt>
+          <div style={{ position: 'absolute', left: u(113), top: u(Y(3492)), width: u(660) }}>
+            <Rise as="div" delay={150}>
+              <a className="fl-church fl-bod" href={MAPS_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the church location in Google Maps">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/assets/flow/church.webp" width={1000} height={657} loading="lazy" decoding="async" draggable={false} alt="Archdiocesan Shrine of the Immaculate Heart of Mary, Minglanilla, Cebu" />
+                <span className="fl-church-tag">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
+                  VIEW LOCATION
+                </span>
+              </a>
+            </Rise>
+          </div>
+          <Txt id="a2" grp="addr" cy={4009} def={23} cls="fl-bod fl-reg" ls={0.04} target={732} delay={400}>Archdiocesan Shrine of the Immaculate Heart of Mary</Txt>
+          <Txt id="a3" grp="addr" cy={4041} def={23} cls="fl-bod fl-reg" ls={0.04} target={560} delay={500}>@ 18 De Julio Street, Poblacion Ward III,</Txt>
+          <Txt id="a4" grp="addr" cy={4074} def={23} cls="fl-bod fl-reg" ls={0.04} target={315} delay={600}>Minglanilla, 6046 Cebu</Txt>
 
           {/* 4 — dress code */}
           <Img src="/assets/flow/rose-solo.webp" x={279} y={4183} w={499} />
@@ -165,23 +183,23 @@ export default async function Home() {
           <Img src="/assets/flow/cluster-b.webp" x={141} y={7375} w={640} />
 
           {/* 6 — Wedding Entourage (maroon card) */}
-          <div className="fl-card" style={{ left: u(35), top: u(Y(7953)), width: u(816), height: u(1598), borderRadius: u(48) }} />
+          <div className="fl-card" style={{ left: u(35), top: u(Y(7953)), width: u(816), height: u(1389), borderRadius: u(48) }} />
           <Script id="ent" />
           <Txt id="lab" cy={8114} def={23} cls="fl-bod fl-w fl-b" grp="el" target={254}>Parents of the Groom</Txt>
           <Txt id="nam" cy={8143} def={23} cls="fl-bod fl-w fl-it" grp="en" target={592}>Mr. Marcelo B. Cuysona &amp; Mrs. Juanita Cuysona</Txt>
           <Txt id="lab2" cy={8208} def={23} cls="fl-bod fl-w fl-b" grp="el">Parents of the Bride</Txt>
           <Txt id="nam2" cy={8234} def={23} cls="fl-bod fl-w fl-it" grp="en" target={574}>Mr. Genaro E. Canillo &amp; Mrs. Panfila O. Canillo</Txt>
           <Txt id="lab3" cy={8299} def={23} cls="fl-bod fl-w fl-b" grp="el">Principal Sponsors</Txt>
-          <Lines id="sp1" lines={sponsorsL} cy={8334} pitch={27} def={23} cls="fl-bod fl-w fl-it" grp="en" x={160} w={436} align="right" />
-          <Lines id="sp2" lines={sponsorsR} cy={8530} pitch={27} def={23} cls="fl-bod fl-w fl-it" grp="en" x={265} w={400} align="left" />
-          <Txt id="lab4" cy={8714} def={23} cls="fl-bod fl-w fl-b" grp="el" x={95} w={300}>Best Man</Txt>
-          <Txt id="lab5" cy={8714} def={23} cls="fl-bod fl-w fl-b" grp="el" x={426} w={300}>Maid of Honor</Txt>
-          <Txt id="n4" cy={8738} def={23} cls="fl-bod fl-w fl-it" grp="en" x={95} w={300}>Mr. Romeo C. Trazo</Txt>
-          <Txt id="n5" cy={8738} def={23} cls="fl-bod fl-w fl-it" grp="en" x={426} w={300}>Ms. Maria Era O. Canillo</Txt>
-          <Txt id="lab6" cy={8799} def={23} cls="fl-bod fl-w fl-b" grp="el" x={95} w={300}>Groom&apos;s Men</Txt>
-          <Txt id="lab7" cy={8799} def={23} cls="fl-bod fl-w fl-b" grp="el" x={456} w={300}>Bride&apos;s Maids</Txt>
-          <Lines id="n6" lines={['Mr. Dave Recabo', 'Mr. Andres Magdua', 'Mr. Nerlith Felisilda']} cy={8823} pitch={23} def={23} cls="fl-bod fl-w fl-it" grp="en" x={95} w={300} />
-          <Lines id="n7" lines={['Ms. Chanine F. Sevilla', 'Ms. Jill Christine L. Maputol', 'Ms. Sarah Mae D. Estella']} cy={8823} pitch={23} def={23} cls="fl-bod fl-w fl-it" grp="en" x={456} w={300} />
+          <Lines id="sp1" lines={sponsorsL} cy={8334} pitch={25} def={23} cls="fl-bod fl-w fl-it" grp="en" x={62} w={360} align="center" />
+          <Lines id="sp2" lines={sponsorsR} cy={8334} pitch={25} def={23} cls="fl-bod fl-w fl-it" grp="en" x={454} w={380} align="left" />
+          <Txt id="lab4" cy={8714} def={23} cls="fl-bod fl-w fl-b" grp="el" x={55} w={380}>Best Man</Txt>
+          <Txt id="lab5" cy={8714} def={23} cls="fl-bod fl-w fl-b" grp="el" x={416} w={380}>Maid of Honor</Txt>
+          <Txt id="n4" cy={8738} def={23} cls="fl-bod fl-w fl-it" grp="en" x={55} w={380}>Mr. Romeo C. Trazo</Txt>
+          <Txt id="n5" cy={8738} def={23} cls="fl-bod fl-w fl-it" grp="en" x={416} w={380}>Ms. Maria Era O. Canillo</Txt>
+          <Txt id="lab6" cy={8799} def={23} cls="fl-bod fl-w fl-b" grp="el" x={55} w={380}>Groom&apos;s Men</Txt>
+          <Txt id="lab7" cy={8799} def={23} cls="fl-bod fl-w fl-b" grp="el" x={416} w={380}>Bride&apos;s Maids</Txt>
+          <Lines id="n6" lines={['Mr. Dave Recabo', 'Mr. Andres Magdua', 'Mr. Nerlith Felisilda']} cy={8823} pitch={23} def={23} cls="fl-bod fl-w fl-it" grp="en" x={55} w={380} />
+          <Lines id="n7" lines={['Ms. Chanine F. Sevilla', 'Ms. Jill Christine L. Maputol', 'Ms. Sarah Mae D. Estella']} cy={8823} pitch={23} def={23} cls="fl-bod fl-w fl-it" grp="en" x={416} w={380} />
           <Txt id="lab8" cy={8922} def={23} cls="fl-bod fl-w fl-b" grp="el">Cord</Txt>
           <Txt id="n8" cy={8948} def={23} cls="fl-bod fl-w fl-it" grp="en">Mr. Julius F. Cuysona &amp; Mrs. Charis Cuysona</Txt>
           <Txt id="lab9" cy={9005} def={23} cls="fl-bod fl-w fl-b" grp="el">Candle</Txt>
