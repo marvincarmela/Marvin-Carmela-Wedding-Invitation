@@ -130,3 +130,9 @@ Put your video at public/video/on-this-day.mp4 (H.264 + AAC, ideally 10-25 MB). 
 - New picture `public/assets/flow/church.webp` (Archdiocesan Shrine of the Immaculate Heart of Mary) in a white rounded frame with a "VIEW LOCATION" tag; tapping it opens the shrine in Google Maps (search link `MAPS_URL` in `app/home/page.tsx`).
 - Order now: date -> time badge -> church picture -> venue name + address.
 - `CHURCH = 535` in `app/home/page.tsx` is the extra height added for the picture; every cut below the invitation is reduced by it (the first one moved to 4100), so everything lower on the page moves down by the same amount.
+
+## v67 - red welcome screen removed
+- The red "The Wedding of Marvin & Carmela / Begin Invitation" splash at `/` is gone (`app/page.tsx` deleted).
+- `next.config.ts` now redirects `/` to `/envelope` (HTTP 307). `/envelope` still sends a signed-in guest to `/home` and a returning guest (cookie `mc_invitation_seen`) to `/pin`; logout (which redirects to `/`) therefore ends on `/pin`.
+- The ambient music chip and "start on first tap" behaviour are unchanged (the first tap is now the envelope).
+- The old splash CSS classes (`opening-*`, `splash-*`) are still in the stylesheets but nothing uses them.
