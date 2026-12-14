@@ -136,3 +136,20 @@ Put your video at public/video/on-this-day.mp4 (H.264 + AAC, ideally 10-25 MB). 
 - `next.config.ts` now redirects `/` to `/envelope` (HTTP 307). `/envelope` still sends a signed-in guest to `/home` and a returning guest (cookie `mc_invitation_seen`) to `/pin`; logout (which redirects to `/`) therefore ends on `/pin`.
 - The ambient music chip and "start on first tap" behaviour are unchanged (the first tap is now the envelope).
 - The old splash CSS classes (`opening-*`, `splash-*`) are still in the stylesheets but nothing uses them.
+
+## v68 - bigger venue + Gentle Reminders text
+- The venue name/address and the Gentle Reminders (title + 4 reminders) now use the same size as the "Thank you for being such a..." text (33 design px; regular weight, not bold; the title is 36, bold as before).
+- Because the text is bigger, the lines are re-wrapped (venue = 4 lines, reminders = 3 / 3 / 4 / 2 lines, a small gap between reminders). No line is wider than 755 of 886 design px.
+- `CHURCH = 600` (room for the church picture + bigger venue text) and `REM = 270` (room for the bigger reminders) in `app/home/page.tsx`: every cut below those parts is reduced by them, so everything lower moves down by the same amount. The cut positions moved to 4160 and 10500.
+- Guest sessions are unchanged and already work as wanted: PIN login = 24 hours (cookie maxAge + `guest_sessions.expires_at`, fixed from login time, not renewed). Within 24 h on the same phone `/`, `/envelope` and `/pin` go straight to `/home`; after that `/home` and `/envelope` send the guest to `/pin` (cookie `mc_invitation_seen`, 1 year). A phone that never entered a PIN starts at the envelope. The same PIN can be used on several phones (a new login does not revoke other sessions).
+
+## v69 - live countdown
+- New `components/wedding-countdown.tsx`, shown under "Counting Down / the days" on /home: four white + baby-pink tiles (days / hours / minutes / seconds) that tick every second.
+- Target = 8 January 2027, 1:00 PM Philippine time (`2027-01-08T13:00:00+08:00`), so every phone shows the same time left. To change the date or time, edit `CEREMONY`, `DAY_START` and `DAY_END` at the top of that file.
+- From 12:00 AM on 8 January until 1:00 PM the tiles become a card "Today is the day! The ceremony begins in HH:MM:SS"; from 1:00 PM until midnight "It's our wedding day!"; from 9 January "Thank you! for celebrating our wedding with us".
+- `COUNT = 210` in `app/home/page.tsx` is the extra room for the countdown (a new cut at 10810; everything below moves down).
+- NOTE: 8 January 2027 is a FRIDAY, so the date line on /home (`d1`) says "FRIDAY" (it said "THURSDAY" before v70; the couple confirmed Friday).
+
+## v70 - weekday fixed + date line aligned
+- The date line on /home now reads "FRIDAY | 8 | JAN 2027" (8 January 2027 is a Friday).
+- The date line is symmetric around the 8: the 8 is centred on the page and both "|" dividers are the same distance (about 39 design px) from it; the weekday box (`d1`, right-aligned, `w={393.2}`) and the month box (`d2`, `x={501.5}`) were moved to do that, and the text row sits on the same centre line as the 8. Measured on screenshots at 360 / 390 / 430 px.

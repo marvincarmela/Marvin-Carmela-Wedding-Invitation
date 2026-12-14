@@ -1,3 +1,4 @@
+import { WeddingCountdown } from '@/components/wedding-countdown';
 import { guestOnly } from '@/lib/page-auth';
 import { MarkOpened } from '@/components/mark-opened';
 import { PolaroidVideo } from '@/components/polaroid-video';
@@ -20,9 +21,12 @@ const u = (n: number) => `calc(${n} * var(--u))`;
 // The Canva video has big empty stretches between the parts (they were filled by the soundtrack block / falling petals); here those stretches are
 // shortened. Y() turns a position of the 886-wide Canva layout into the position used here (each cut = the empty space removed above that line).
 // (the 8690 cut = the principal sponsors are now two columns side by side, so everything below moves up by 209)
-// (CHURCH = extra room added under the invitation text for the church picture; every cut below the invitation is reduced by it, so everything lower moves down)
-const CHURCH = 535;
-const CUTS: [number, number][] = [[2700, 720], [4100, 1140 - CHURCH], [5800, 1560 - CHURCH], [8690, 1769 - CHURCH], [10300, 2169 - CHURCH], [11400, 2549 - CHURCH]];
+// (CHURCH = extra room added under the invitation text for the church picture + the bigger venue text; REM = extra room for the bigger Gentle Reminders.
+//  Every cut below those parts is reduced by it, so everything lower on the page moves down by the same amount.)
+const CHURCH = 600;
+const REM = 270;
+const COUNT = 210; // room for the live countdown under "Counting Down the days"
+const CUTS: [number, number][] = [[2700, 720], [4160, 1140 - CHURCH], [5800, 1560 - CHURCH], [8690, 1769 - CHURCH], [10500, 2169 - CHURCH - REM], [10810, 2169 - CHURCH - REM - COUNT], [11400, 2549 - CHURCH - REM - COUNT]];
 const Y = (y: number) => y - (CUTS.filter(([at]) => y >= at).pop()?.[1] ?? 0);
 const SZ = sizes as Record<string, number>;
 // Tapping the church picture opens the shrine in Google Maps (a plain search link, so it never goes out of date)
@@ -137,9 +141,10 @@ export default async function Home() {
           <Img src="/assets/flow/tilt.webp" x={75} y={1796} w={738} />
           <Txt id="j1" grp="inv" cy={3239} def={24} cls="fl-bod fl-reg" ls={0.1} target={417}>JOYFULLY INVITE YOU TO</Txt>
           <Txt id="j2" grp="inv" cy={3261} def={24} cls="fl-bod fl-reg" ls={0.1} target={455} delay={100}>CELEBRATE THEIR WEDDING</Txt>
-          <Txt id="d1" grp="dt" cy={3321} def={25} cls="fl-bod fl-reg" ls={0.2} x={0} w={410} align="right" target={210} delay={200}>THURSDAY |</Txt>
-          <Txt id="d8" cy={3321} def={128} cls="fl-bod fl-reg" x={393} w={100} target={50} delay={300}>8</Txt>
-          <Txt id="d2" grp="dt" cy={3321} def={25} cls="fl-bod fl-reg" ls={0.2} x={528} w={300} align="left" target={175} delay={400}>| JAN 2027</Txt>
+          {/* date line: the 8 is centred on the page and both "|" dividers sit the same distance from it (the weekday box is right-aligned to the left divider, the month box starts at the right divider) */}
+          <Txt id="d1" grp="dt" cy={3322.5} def={25} cls="fl-bod fl-reg" ls={0.2} x={0} w={393.2} align="right" target={210} delay={200}>FRIDAY |</Txt>
+          <Txt id="d8" cy={3321} def={128} cls="fl-bod fl-reg" x={393.6} w={100} target={50} delay={300}>8</Txt>
+          <Txt id="d2" grp="dt" cy={3322.5} def={25} cls="fl-bod fl-reg" ls={0.2} x={501.5} w={300} align="left" target={175} delay={400}>| JAN 2027</Txt>
           {/* the time is highlighted (white + baby-pink badge) so guests see it first, then the church picture, then the venue + address */}
           <Txt id="time" cy={3425} def={34} cls="fl-bod fl-b" ls={0.04} delay={300}><span className="fl-time">At one o&apos;clock in the afternoon</span></Txt>
           <div style={{ position: 'absolute', left: u(113), top: u(Y(3492)), width: u(660) }}>
@@ -154,9 +159,11 @@ export default async function Home() {
               </a>
             </Rise>
           </div>
-          <Txt id="a2" grp="addr" cy={4009} def={23} cls="fl-bod fl-reg" ls={0.04} target={732} delay={400}>Archdiocesan Shrine of the Immaculate Heart of Mary</Txt>
-          <Txt id="a3" grp="addr" cy={4041} def={23} cls="fl-bod fl-reg" ls={0.04} target={560} delay={500}>@ 18 De Julio Street, Poblacion Ward III,</Txt>
-          <Txt id="a4" grp="addr" cy={4074} def={23} cls="fl-bod fl-reg" ls={0.04} target={315} delay={600}>Minglanilla, 6046 Cebu</Txt>
+          {/* venue + address: same size as the "Thank you for being such a..." text (regular, not bold) */}
+          <Txt id="v1" grp="venue" cy={4016} def={33} cls="fl-bod fl-reg" ls={0.05} delay={400}>Archdiocesan Shrine of the</Txt>
+          <Txt id="v2" grp="venue" cy={4054} def={33} cls="fl-bod fl-reg" ls={0.05} delay={500}>Immaculate Heart of Mary</Txt>
+          <Txt id="v3" grp="venue" cy={4092} def={33} cls="fl-bod fl-reg" ls={0.05} delay={600}>@ 18 De Julio Street, Poblacion Ward III,</Txt>
+          <Txt id="v4" grp="venue" cy={4130} def={33} cls="fl-bod fl-reg" ls={0.05} delay={700}>Minglanilla, 6046 Cebu</Txt>
 
           {/* 4 — dress code */}
           <Img src="/assets/flow/rose-solo.webp" x={279} y={4183} w={499} />
@@ -218,21 +225,32 @@ export default async function Home() {
 
           {/* 7 — gentle reminders */}
           <Img src="/assets/flow/cluster-small.webp" x={348} y={9571} w={186} />
-          <Txt id="gr" cy={9759} def={27} cls="fl-bod fl-b" ls={0.16} target={325}>GENTLE REMINDERS</Txt>
-          <Lines id="rem" grp="rem" cy={9806} pitch={24} def={22} cls="fl-bod fl-reg" ls={0.04} lines={[
-            '♥ Admission is strictly by invitation only. Please',
-            'present your invitation and seat # upon arrival.',
-            '♥ Due to venue capacity, we can only accommodate the',
-            'guests whose names are indicated on the invitation.',
-            '♥ We respectfully request no additional guests or',
-            'uninvited children unless their names are included',
-            'on the invitation.',
-            '♥ The ceremony will begin promptly. We appreciate',
-            'your punctuality.']} />
+          <Txt id="gr2" cy={9759} def={36} cls="fl-bod fl-b" ls={0.14}>GENTLE REMINDERS</Txt>
+          {/* same size as the "Thank you" text, regular weight; each reminder is wrapped so no line is wider than the page */}
+          <Lines id="rem1" grp="rem2" cy={9835} pitch={36} def={33} cls="fl-bod fl-reg" ls={0.04} lines={[
+            '♥ Admission is strictly by invitation',
+            'only. Please present your invitation',
+            'and seat # upon arrival.']} />
+          <Lines id="rem2" grp="rem2" cy={9957} pitch={36} def={33} cls="fl-bod fl-reg" ls={0.04} lines={[
+            '♥ Due to venue capacity, we can only',
+            'accommodate the guests whose names',
+            'are indicated on the invitation.']} />
+          <Lines id="rem3" grp="rem2" cy={10079} pitch={36} def={33} cls="fl-bod fl-reg" ls={0.04} lines={[
+            '♥ We respectfully request no',
+            'additional guests or uninvited',
+            'children unless their names are',
+            'included on the invitation.']} />
+          <Lines id="rem4" grp="rem2" cy={10237} pitch={36} def={33} cls="fl-bod fl-reg" ls={0.04} lines={[
+            '♥ The ceremony will begin promptly.',
+            'We appreciate your punctuality.']} />
 
           {/* 8 — counting down */}
           <Txt id="cd1" cy={10682} def={30} cls="fl-bod fl-reg" ls={0.06} target={268}>Counting Down</Txt>
           <Script id="cd2" />
+          {/* live countdown (days / hours / minutes / seconds) to 8 January 2027, 1:00 PM; special messages on the wedding day and after */}
+          <div style={{ position: 'absolute', left: u(80), top: u(Y(10783) + 40), width: u(726) }}>
+            <Rise as="div" delay={150}><div className="fl-bod"><WeddingCountdown /></div></Rise>
+          </div>
           <Txt id="p1" cy={10838} def={31} cls="fl-bod fl-bi" ls={0.1} target={524}>Thank you for being such a</Txt>
           <Txt id="p2" cy={10888} def={31} cls="fl-bod fl-bi" ls={0.1} delay={100}>meaningful part of our</Txt>
           <Txt id="p3" cy={10938} def={31} cls="fl-bod fl-bi" ls={0.1} delay={200}>journey. We can&apos;t wait to</Txt>

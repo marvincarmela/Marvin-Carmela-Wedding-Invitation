@@ -688,3 +688,13 @@ body .entry-page::after{width:min(54vw,312px)!important;height:min(61.4vw,355px)
 .fl .fl-church .fl-church-tag{position:absolute;left:50%;bottom:calc(-26 * var(--u));transform:translateX(-50%);display:inline-flex;align-items:center;gap:calc(9 * var(--u));white-space:nowrap;padding:calc(11 * var(--u)) calc(28 * var(--u));border-radius:999px;background:#fff;border:calc(2.5 * var(--u)) solid #f7bfd1;color:#7a0d1d;font-size:calc(25 * var(--u));font-weight:700;letter-spacing:.14em;line-height:1.1;box-shadow:0 calc(5 * var(--u)) calc(16 * var(--u)) rgba(122,13,29,.2)}
 .fl .fl-church .fl-church-tag svg{width:calc(27 * var(--u));height:calc(27 * var(--u));fill:#c8374f;flex:none}
 @media (prefers-reduced-motion:reduce){.fl .fl-time{animation:none}}
+
+/* v69 - /home: live countdown under "Counting Down the days" (white + baby pink, same look as the time badge) */
+.fl .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(18 * var(--u));width:100%}
+.fl .cd-tile,.fl .cd-card{box-sizing:border-box;height:calc(150 * var(--u));border-radius:calc(28 * var(--u));background:linear-gradient(180deg,#fff 0%,#ffeaf1 100%);border:calc(2.5 * var(--u)) solid #f7bfd1;box-shadow:0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(214,98,138,.24);color:#7a0d1d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fl .cd-num{display:block;font-size:calc(74 * var(--u));font-weight:700;line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.fl .cd-lbl{display:block;margin-top:calc(12 * var(--u));font-size:calc(19 * var(--u));font-weight:600;letter-spacing:.1em;line-height:1;white-space:nowrap}
+.fl .cd-big{font-size:calc(54 * var(--u));font-weight:700;line-height:1.1}
+.fl .cd-small{margin-top:calc(14 * var(--u));font-size:calc(28 * var(--u));letter-spacing:.04em;line-height:1.2}
+.fl .cd-small b{font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+.fl .cd-heart{color:#c8374f;font-size:.85em}
