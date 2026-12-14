@@ -153,3 +153,9 @@ Put your video at public/video/on-this-day.mp4 (H.264 + AAC, ideally 10-25 MB). 
 ## v70 - weekday fixed + date line aligned
 - The date line on /home now reads "FRIDAY | 8 | JAN 2027" (8 January 2027 is a Friday).
 - The date line is symmetric around the 8: the 8 is centred on the page and both "|" dividers are the same distance (about 39 design px) from it; the weekday box (`d1`, right-aligned, `w={393.2}`) and the month box (`d2`, `x={501.5}`) were moved to do that, and the text row sits on the same centre line as the 8. Measured on screenshots at 360 / 390 / 430 px.
+
+## v71 - bigger small text + bigger guest name + Ricabo
+- Sizes in `app/home/flow-sizes.json` raised about 20% for the small text on /home: welcome lines `w1..w3` 30 (were 26.3/25/24.6), `tw` (TOGETHER WITH THEIR FAMILIES) 26 (was 20), `inv` (JOYFULLY INVITE...) 29 (was 24), `dt` (FRIDAY / JAN 2027) 26 (was 21), reception `r1` 29 / `r2` (Los Compañeros Garden) 48 / `r3` 28 (were 22.5 / 41.4 / 23.4), `theme` 31 (was 27). Line positions (`cy`) were spread so nothing overlaps.
+- The guest's name under WELCOME! is now 58 design px (was 40). Names longer than 24 characters shrink in proportion (min 30) so they always stay on one line (a 39-character name = 35 px, 644 of 886 wide).
+- The date line (FRIDAY | 8 | JAN 2027) was re-aligned for the new size: dividers 40 design px from the 8 on both sides (`d1` `w={395.4}`, `d2` `x={501.5}`, both `cy={3321}`).
+- Wedding Entourage text was NOT enlarged (its two-column format is tight); only the spelling "Mr. Dave Recabo" -> "Mr. Dave Ricabo" (Groom's Men).

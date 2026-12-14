@@ -109,7 +109,8 @@ function Lines({ lines, cy, pitch, ...rest }: { lines: string[]; cy: number; pit
 export default async function Home() {
   const guest = await guestOnly();
   const gname = guest.name;
-  const nameSize = Math.min(SZ.guest ?? 40, 40 * Math.min(1, 15 / Math.max(15, gname.length)) );
+  // the guest's name is the biggest line after WELCOME!; very long names shrink so they still fit on one line
+  const nameSize = Math.max(30, Math.min(SZ.guest ?? 58, 58 * Math.min(1, 24 / Math.max(24, gname.length))));
   return <main className="scroll-invite" aria-label="Wedding invitation">
     <GuestLiveSync />
     {!guest.invitationOpenedAt && <MarkOpened />}
@@ -124,27 +125,27 @@ export default async function Home() {
           <Img src="/assets/design/rings-line.png" x={268} y={92} w={350} />
           <Script id="title" />
           <Txt id="welcome" cy={455} def={84} cls="fl-bod fl-reg" target={436} delay={200}>WELCOME!</Txt>
-          <Txt id="guest" cy={596} def={nameSize} cls="fl-bod fl-it" delay={500}>{gname}</Txt>
-          <Txt id="w1" cy={705} def={25} cls="fl-bod fl-reg" ls={0.02} target={475} delay={700}>A special day, a beautiful celebration,</Txt>
-          <Txt id="w2" cy={733} def={25} cls="fl-bod fl-reg" ls={0.02} target={398} delay={800}>and a place reserved just for you.</Txt>
-          <Txt id="w3" cy={761} def={25} cls="fl-bod fl-it" ls={0.02} target={396} delay={900}>We can&apos;t wait to celebrate with you!</Txt>
+          <Txt id="guest" cy={598} def={nameSize} cls="fl-bod fl-it" delay={500}>{gname}</Txt>
+          <Txt id="w1" cy={712} def={25} cls="fl-bod fl-reg" ls={0.02} target={475} delay={700}>A special day, a beautiful celebration,</Txt>
+          <Txt id="w2" cy={750} def={25} cls="fl-bod fl-reg" ls={0.02} target={398} delay={800}>and a place reserved just for you.</Txt>
+          <Txt id="w3" cy={788} def={25} cls="fl-bod fl-it" ls={0.02} target={396} delay={900}>We can&apos;t wait to celebrate with you!</Txt>
 
           {/* 2 — flower garland, families, names */}
           <Img src="/assets/flow/garland.webp" x={0} y={1000} w={886} />
-          <Txt id="tw1" grp="tw" cy={1385} def={24} cls="fl-bod fl-reg" ls={0.06} target={205}>TOGETHER WITH</Txt>
-          <Txt id="tw2" grp="tw" cy={1419} def={24} cls="fl-bod fl-reg" ls={0.06} target={201}>THEIR FAMILIES</Txt>
+          <Txt id="tw1" grp="tw" cy={1382} def={24} cls="fl-bod fl-reg" ls={0.06} target={205}>TOGETHER WITH</Txt>
+          <Txt id="tw2" grp="tw" cy={1424} def={24} cls="fl-bod fl-reg" ls={0.06} target={201}>THEIR FAMILIES</Txt>
           <Script id="marvin" />
           <Txt id="amp" cy={1622} def={26} cls="fl-bod fl-reg" target={22} delay={700}>&amp;</Txt>
           <Script id="carmela" />
 
           {/* 3 — invitation */}
           <Img src="/assets/flow/tilt.webp" x={75} y={1796} w={738} />
-          <Txt id="j1" grp="inv" cy={3239} def={24} cls="fl-bod fl-reg" ls={0.1} target={417}>JOYFULLY INVITE YOU TO</Txt>
-          <Txt id="j2" grp="inv" cy={3261} def={24} cls="fl-bod fl-reg" ls={0.1} target={455} delay={100}>CELEBRATE THEIR WEDDING</Txt>
+          <Txt id="j1" grp="inv" cy={3220} def={24} cls="fl-bod fl-reg" ls={0.1} target={417}>JOYFULLY INVITE YOU TO</Txt>
+          <Txt id="j2" grp="inv" cy={3256} def={24} cls="fl-bod fl-reg" ls={0.1} target={455} delay={100}>CELEBRATE THEIR WEDDING</Txt>
           {/* date line: the 8 is centred on the page and both "|" dividers sit the same distance from it (the weekday box is right-aligned to the left divider, the month box starts at the right divider) */}
-          <Txt id="d1" grp="dt" cy={3322.5} def={25} cls="fl-bod fl-reg" ls={0.2} x={0} w={393.2} align="right" target={210} delay={200}>FRIDAY |</Txt>
+          <Txt id="d1" grp="dt" cy={3321} def={25} cls="fl-bod fl-reg" ls={0.2} x={0} w={395.4} align="right" target={210} delay={200}>FRIDAY |</Txt>
           <Txt id="d8" cy={3321} def={128} cls="fl-bod fl-reg" x={393.6} w={100} target={50} delay={300}>8</Txt>
-          <Txt id="d2" grp="dt" cy={3322.5} def={25} cls="fl-bod fl-reg" ls={0.2} x={501.5} w={300} align="left" target={175} delay={400}>| JAN 2027</Txt>
+          <Txt id="d2" grp="dt" cy={3321} def={25} cls="fl-bod fl-reg" ls={0.2} x={501.5} w={300} align="left" target={175} delay={400}>| JAN 2027</Txt>
           {/* the time is highlighted (white + baby-pink badge) so guests see it first, then the church picture, then the venue + address */}
           <Txt id="time" cy={3425} def={34} cls="fl-bod fl-b" ls={0.04} delay={300}><span className="fl-time">At one o&apos;clock in the afternoon</span></Txt>
           <div style={{ position: 'absolute', left: u(113), top: u(Y(3492)), width: u(660) }}>
@@ -184,9 +185,9 @@ export default async function Home() {
           <Script id="cel" />
           <Txt id="cont" cy={6911} def={34} cls="fl-bod fl-reg" ls={0.04} x={246} w={260} align="left" target={230} delay={300}>CONTINUES!</Txt>
           <Img src="/assets/design/wine-glasses.png" x={382} y={6971} w={129} />
-          <Txt id="r1" cy={7138} def={26} cls="fl-bod fl-reg" ls={0.03} target={474}>Please join us for our wedding reception at</Txt>
-          <Txt id="r2" cy={7183} def={46} cls="fl-bod fl-it" ls={0.02} target={455} delay={100}>Los Compañeros Garden</Txt>
-          <Txt id="r3" cy={7227} def={24} cls="fl-bod fl-it" ls={0.03} target={431} delay={200}>Lower Pakigne, Minglanilla, Cebu 6046</Txt>
+          <Txt id="r1" cy={7134} def={26} cls="fl-bod fl-reg" ls={0.03} target={474}>Please join us for our wedding reception at</Txt>
+          <Txt id="r2" cy={7188} def={46} cls="fl-bod fl-it" ls={0.02} target={455} delay={100}>Los Compañeros Garden</Txt>
+          <Txt id="r3" cy={7244} def={24} cls="fl-bod fl-it" ls={0.03} target={431} delay={200}>Lower Pakigne, Minglanilla, Cebu 6046</Txt>
           <Img src="/assets/flow/cluster-b.webp" x={141} y={7375} w={640} />
 
           {/* 6 — Wedding Entourage (maroon card) */}
@@ -205,7 +206,7 @@ export default async function Home() {
           <Txt id="n5" cy={8738} def={23} cls="fl-bod fl-w fl-it" grp="en" x={416} w={380}>Ms. Maria Era O. Canillo</Txt>
           <Txt id="lab6" cy={8799} def={23} cls="fl-bod fl-w fl-b" grp="el" x={55} w={380}>Groom&apos;s Men</Txt>
           <Txt id="lab7" cy={8799} def={23} cls="fl-bod fl-w fl-b" grp="el" x={416} w={380}>Bride&apos;s Maids</Txt>
-          <Lines id="n6" lines={['Mr. Dave Recabo', 'Mr. Andres Magdua', 'Mr. Nerlith Felisilda']} cy={8823} pitch={23} def={23} cls="fl-bod fl-w fl-it" grp="en" x={55} w={380} />
+          <Lines id="n6" lines={['Mr. Dave Ricabo', 'Mr. Andres Magdua', 'Mr. Nerlith Felisilda']} cy={8823} pitch={23} def={23} cls="fl-bod fl-w fl-it" grp="en" x={55} w={380} />
           <Lines id="n7" lines={['Ms. Chanine F. Sevilla', 'Ms. Jill Christine L. Maputol', 'Ms. Sarah Mae D. Estella']} cy={8823} pitch={23} def={23} cls="fl-bod fl-w fl-it" grp="en" x={416} w={380} />
           <Txt id="lab8" cy={8922} def={23} cls="fl-bod fl-w fl-b" grp="el">Cord</Txt>
           <Txt id="n8" cy={8948} def={23} cls="fl-bod fl-w fl-it" grp="en">Mr. Julius F. Cuysona &amp; Mrs. Charis Cuysona</Txt>
