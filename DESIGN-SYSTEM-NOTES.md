@@ -159,3 +159,7 @@ Put your video at public/video/on-this-day.mp4 (H.264 + AAC, ideally 10-25 MB). 
 - The guest's name under WELCOME! is now 58 design px (was 40). Names longer than 24 characters shrink in proportion (min 30) so they always stay on one line (a 39-character name = 35 px, 644 of 886 wide).
 - The date line (FRIDAY | 8 | JAN 2027) was re-aligned for the new size: dividers 40 design px from the 8 on both sides (`d1` `w={395.4}`, `d2` `x={501.5}`, both `cy={3321}`).
 - Wedding Entourage text was NOT enlarged (its two-column format is tight); only the spelling "Mr. Dave Recabo" -> "Mr. Dave Ricabo" (Groom's Men).
+
+## v72/v73 - PIN lock
+- v72 shortened the throttle to 5 tries / 10 seconds (006, now superseded).
+- v73: only WRONG PINs count (a correct PIN never uses a try). 5 wrong PINs lock that device address for 10 seconds; `/api/guest/login` answers 429 + `retryAfter`, and `components/pin-form.tsx` shows a live "Try again in Ns" countdown and disables the button. SQL: `supabase/007_pin_wrong_attempts_lock.sql` (functions `pin_lock_seconds`, `pin_record_failure`, column `pin_rate_limits.locked_until`). A correct PIN is not accepted while locked; a correct login does not reset the wrong-try counter (so a guest cannot use their own PIN to reset it). The old `consume_pin_attempt` function is no longer called.

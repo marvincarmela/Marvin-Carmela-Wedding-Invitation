@@ -31,7 +31,7 @@ create table if not exists public.pin_rate_limits (
  window_start timestamptz not null default now(),
  attempts int not null default 0
 );
--- Atomic, distributed rate-limit across Vercel instances. Five attempts in fifteen minutes.
+-- Atomic, distributed rate-limit across Vercel instances. Five attempts per window (see 006_pin_rate_limit_10_seconds.sql for the current window).
 create or replace function public.consume_pin_attempt(fingerprint text)
 returns boolean language plpgsql security definer set search_path = public as $$
 declare v_attempts int;

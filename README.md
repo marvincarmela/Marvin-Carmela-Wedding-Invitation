@@ -132,6 +132,7 @@ Do not put the service-role key, encryption key, pepper or Cloudinary API secret
 - `lib/` — Supabase clients, PIN encryption, sessions and data readers.
 - `public/assets/` — approved uploaded wedding reference images (copied unchanged).
 - `supabase/001_initial.sql` — database schema, RLS and atomic PIN throttling.
+- `supabase/007_pin_wrong_attempts_lock.sql` — PIN protection: only wrong PINs count; 5 wrong tries lock that device address for 10 seconds with a live countdown. Run once in the Supabase SQL Editor BEFORE deploying code v73. (006 is superseded.)
 - `docs/approved-design-montage.jpg` — your screen design reference.
 
 See `docs/OPENING_FLOW.md` for complete first-time, returning visitor, expiry and opening-state semantics.
